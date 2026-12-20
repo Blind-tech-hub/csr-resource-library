@@ -1,0 +1,14 @@
+# Cloudflare Pages configuration.
+# The static files in public/ are served by Pages; the function in functions/ is the API.
+name = "csr-library"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "public"
+
+# Needs an R2 bucket (R2 asks for a payment method on the Cloudflare account, even on the free tier).
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "csr-library-files"
+
+# Optional: the store ceiling in bytes. 10 GiB is the R2 free tier.
+[vars]
+STORE_LIMIT_BYTES = "10737418240"

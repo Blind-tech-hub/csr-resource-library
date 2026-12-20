@@ -1,0 +1,11 @@
+{
+  "name": "csr-library",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Two linked sites: an uploader and a public library for CSR resource files.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.mjs"
+  }
+}
