@@ -1,35 +1,5 @@
 [
   {
-    "id": "cd32fcd26d2f6668e17b78df",
-    "title": "partner-briefing",
-    "category": "Uncategorised",
-    "description": "",
-    "filename": "partner-briefing.pdf",
-    "size": 408,
-    "contentType": "application/pdf",
-    "uploadedAt": "2026-12-20T15:15:48.514Z"
-  },
-  {
-    "id": "88c1d8fc57e0591d2dd2c996",
-    "title": "partner-briefing",
-    "category": "Uncategorised",
-    "description": "",
-    "filename": "partner-briefing.pdf",
-    "size": 408,
-    "contentType": "application/pdf",
-    "uploadedAt": "2026-12-20T15:14:13.906Z"
-  },
-  {
-    "id": "eae71ccc02a7e4a2c933f983",
-    "title": "partner-briefing",
-    "category": "Uncategorised",
-    "description": "",
-    "filename": "partner-briefing.pdf",
-    "size": 408,
-    "contentType": "application/pdf",
-    "uploadedAt": "2026-12-20T15:13:19.138Z"
-  },
-  {
     "id": "welcome-guide01",
     "title": "How to use this library",
     "category": "Guides",
