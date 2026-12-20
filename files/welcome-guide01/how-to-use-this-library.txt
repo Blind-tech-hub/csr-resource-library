@@ -1,0 +1,8 @@
+How to use this library
+
+1. Open the library page. Every file is listed there, newest first.
+2. Use the search box, or pick a category, to narrow the list.
+3. Choose a file to see its own page, then choose Download.
+
+To add a file, open the upload page, choose the file, give it a title and a
+category, then choose Upload. It appears in the library about a minute later.
