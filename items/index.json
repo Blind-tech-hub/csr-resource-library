@@ -1,25 +1,5 @@
 [
   {
-    "id": "abdc79f6f593bfef86f53de3",
-    "title": "partner-briefing",
-    "category": "Uncategorised",
-    "description": "",
-    "filename": "partner-briefing.pdf",
-    "size": 408,
-    "contentType": "application/pdf",
-    "uploadedAt": "2026-12-20T14:58:49.490Z"
-  },
-  {
-    "id": "dc6ba6841348c71498e1a5fb",
-    "title": "partner-briefing",
-    "category": "Uncategorised",
-    "description": "",
-    "filename": "partner-briefing.pdf",
-    "size": 408,
-    "contentType": "application/pdf",
-    "uploadedAt": "2026-12-20T14:56:40.842Z"
-  },
-  {
     "id": "welcome-guide01",
     "title": "How to use this library",
     "category": "Guides",
