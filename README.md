@@ -34,12 +34,15 @@ Plain HTML, CSS and JavaScript. One small API. No framework, no build step, no d
 
 ## The store
 
-Files live as bytes plus **one small JSON record per file** (`meta/<id>.json`, `files/<id>`). Two drivers implement the same interface:
+Files are bytes plus **one small record per file**. Three drivers implement the same interface:
 
-- `api/store-fs.js` - a folder on disk. Used by `server.js`. Works on any host with a writable disk.
-- `api/store-r2.js` - a Cloudflare R2 bucket through a binding. Used by the Pages Function. No keys, no signing.
+- `api/store-fs.js` - a folder on disk (`meta/<id>.json`, `files/<id>`). Used by `server.js`. Works on any host with a writable disk.
+- `api/store-cf.js` - Cloudflare: records in **D1** (SQLite) and bytes in **Workers KV**. Used by `worker.js`. Both are on the free plan and need no card.
+- `api/store-r2.js` - a Cloudflare R2 bucket through a binding, for when a card is available and files bigger than 25 MB are wanted.
 
 One record per file, not one big index file, so two uploads at the same moment cannot overwrite each other's metadata.
+
+Why D1 and KV on Cloudflare rather than KV alone: KV cannot list cheaply, and a free Worker gets 50 subrequests per request, so a file list built from KV breaks at around 40 files. D1 returns the whole list in one query. KV holds only the bytes, 25 MiB per value.
 
 **Why not Vercel Blob:** the Vercel route is on hold. **Why not a database:** nothing here needs one, and a database would mean another account.
 
@@ -51,8 +54,9 @@ The app itself has no per-file size cap and no rate limit. What it does meet:
 
 | Where | Ceiling | What the uploader says |
 | --- | --- | --- |
-| The store | `STORE_LIMIT_BYTES`, default 10 GiB (the R2 free tier) | "The store is full. This file is X, and the store already holds Y of its Z limit. Nothing was saved." |
-| Cloudflare free plan | 100 MB per request, enforced by Cloudflare before the app sees it | Cloudflare returns 413; the uploader says the server refused it because it is bigger than the server's own upload limit, names the file size, and says nothing was saved. |
+| The store | `STORE_LIMIT_BYTES`: 10 GiB default, 1 GiB in `wrangler.jsonc` (the KV free-plan ceiling) | "The store is full. This file is X, and the store already holds Y of its Z limit. Nothing was saved." |
+| Workers KV, per file | 25 MiB per value, on every plan | The store refuses the write and the uploader reports the failure with the file size. |
+| Cloudflare free plan | 100 MB per request, enforced by Cloudflare before the app sees it (only reachable on R2, not on KV) | Cloudflare returns 413; the uploader says the server refused it because it is bigger than the server's own upload limit, names the file size, and says nothing was saved. |
 | A Node host | No limit in the code. Whatever the host's reverse proxy allows (nginx defaults to 1 MB, so it has to be raised). | A 413 from the proxy is reported the same way. |
 | Vercel, if ever used | 4.5 MB request body per function | Same 413 message. |
 
@@ -81,18 +85,24 @@ npm start
 
 Set `DATA_DIR` to a mounted persistent disk, and `STORE_LIMIT_BYTES` to that disk's real size. Nothing else to configure.
 
-**Cloudflare Pages** (static files plus the function):
+**Cloudflare Workers with Static Assets** (free plan, no card):
 
 ```
-npx wrangler pages deploy public
+npx wrangler kv namespace create FILES     # copy the id into wrangler.jsonc
+npx wrangler d1 create csr-library         # copy the database_id into wrangler.jsonc
+npx wrangler deploy
 ```
 
-Needs an R2 bucket bound as `BUCKET` (see `wrangler.toml`) and a payment method on the account. Free tier: 10 GB storage, free downloads, 100 MB per request.
+The `items` table is created by the app on its first request, so there is no migration step. Sign in with `npx wrangler login`, or set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` for a headless deploy.
+
+Limits on that free path: 1 GB of files in total, 25 MB per file, 1,000 uploads a day, 100,000 requests a day, and a new upload can take up to about 60 seconds to appear for other people because KV is cached for at least 30 seconds.
+
+**Cloudflare Pages** (the older shape, still works): `npx wrangler pages deploy public` with `functions/[[path]].js` and an R2 bucket bound as `BUCKET`. R2 needs a payment method on the account. Free tier: 10 GB storage, free downloads, 100 MB per request.
 
 **GitHub Pages:** static files only, no server code. The uploader cannot work there, and the library cannot render its own list without JavaScript. Details in the report.
 
 ## What is not verified
 
-- The R2 driver (`api/store-r2.js`) and the Cloudflare Pages entry have not been run against a real R2 bucket, because there is no Cloudflare account here. The filesystem driver and the whole API above it are tested end to end.
+- No Cloudflare account exists here, so nothing has been deployed. The D1 + KV driver (`api/store-cf.js`) is tested end to end against fake bindings that implement the same calls (`test/cf.mjs`, 16 checks), and the filesystem driver against a real server (`test/smoke.mjs`, 51 checks). The R2 driver is untested.
 - No real screen reader was driven against the pages. The structure, labels, live regions and contrast were checked in the HTML and in a headless browser.
 - Deleting a file does not remove it from any CDN cache that has already served it.

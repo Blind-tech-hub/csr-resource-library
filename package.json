@@ -6,6 +6,6 @@
   "description": "Two linked sites: an uploader and a public library for CSR resource files.",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/smoke.mjs"
+    "test": "node test/smoke.mjs && node test/cf.mjs"
   }
 }
