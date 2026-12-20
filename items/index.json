@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "welcome-guide01",
+    "title": "How to use this library",
+    "category": "Guides",
+    "description": "One short page: how to find a file, and how to add one.",
+    "filename": "how-to-use-this-library.txt",
+    "size": 371,
+    "contentType": "text/plain",
+    "uploadedAt": "2026-12-20T14:01:49.999Z"
+  }
+]
