@@ -268,6 +268,7 @@ async function upload() {
     }
 
     form.reset();
+    form.reset();
     setBar(100);
     setStatus(statusEl, 'Upload finished. ', 'ok', {
       href: publicHref(item),
