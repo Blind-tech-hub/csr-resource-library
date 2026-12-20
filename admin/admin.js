@@ -267,13 +267,13 @@ async function upload() {
       return;
     }
 
+    form.reset();
     setBar(100);
     setStatus(statusEl, 'Upload finished. ', 'ok', {
       href: publicHref(item),
       text: `${title} is in the library`,
       after: '. GitHub rebuilds the public pages in about a minute, then the link works for everyone.',
     });
-    form.reset();
     items = next;
     renderRows(items);
   } catch (err) {
