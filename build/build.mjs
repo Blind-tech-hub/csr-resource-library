@@ -14,7 +14,7 @@ import {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 
-const owner = process.env.REPO_OWNER || 'beyondthedark8564-boop';
+const owner = process.env.REPO_OWNER || 'Blind-tech-hub';
 const repo = process.env.REPO_NAME || 'csr-resource-library';
 const branch = process.env.REPO_BRANCH || 'main';
 
