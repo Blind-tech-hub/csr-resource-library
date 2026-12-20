@@ -1,15 +1,5 @@
 [
   {
-    "id": "test1a2940121a4",
-    "title": "Delete probe",
-    "category": "Probes",
-    "description": "",
-    "filename": "probe.txt",
-    "size": 5,
-    "contentType": "text/plain",
-    "uploadedAt": "2026-12-20T15:10:31.844Z"
-  },
-  {
     "id": "welcome-guide01",
     "title": "How to use this library",
     "category": "Guides",
