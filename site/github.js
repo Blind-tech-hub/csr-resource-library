@@ -67,6 +67,9 @@ export function createClient({ owner, repo, branch = 'main', token }) {
   // Remember the commit we just made, so the next write does not have to read
   // the branch back from GitHub, which can lag by a few seconds after a write.
   let known = null;
+  // Remember the commit we just made, so the next write does not have to read
+  // the branch back from GitHub, which can lag by a few seconds after a write.
+  let known = null;
 
   return {
     owner,

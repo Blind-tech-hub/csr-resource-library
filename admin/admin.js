@@ -103,10 +103,17 @@ function forgetToken() {
   try { window.localStorage.removeItem(TOKEN_KEY); return true; } catch { return false; }
 }
 
+let sharedClient = null;
+let sharedToken = '';
+
 function withToken() {
   const token = getToken();
   if (!token) return null;
-  return createClient({ owner: config.owner, repo: config.repo, branch: config.branch || 'main', token });
+  if (!sharedClient || sharedToken !== token) {
+    sharedClient = createClient({ owner: config.owner, repo: config.repo, branch: config.branch || 'main', token });
+    sharedToken = token;
+  }
+  return sharedClient;
 }
 
 async function verifyToken() {
